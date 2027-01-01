@@ -1,235 +1,210 @@
 /* ==========================================================================
-   Interactive Bilingual CV Controller (EN / TR + Dark / Light Theme + Copy)
+   Mohamedalmujtaba Saed — Photo-First Bento Grid Controller
+   Bilingual (EN / TR) · Light Default + Dark Toggle · Lightbox · Copy Toast
    ========================================================================== */
 
 const translations = {
   en: {
     pageTitle: 'Mohamedalmujtaba Saed — Software Development & Autonomous UAV Systems',
+    navOverview: 'Overview',
     navExperience: 'Experience',
-    navEducation: 'Education',
     navProjects: 'Projects',
-    navCerts: 'Certifications',
-    navSkills: 'Skills',
+    navCredentials: 'Credentials',
     navContact: 'Contact',
-    statusBadge: 'Open to Internships, Scholarships & Engineering Collaborations',
-    heroSubtitle: 'Software Development Student · Autonomous UAV Systems · C & Python',
+    statusBadge: 'Samsun, Turkey · Open to Internships & Collaborations',
+    heroRole: 'Software Development Student · Autonomous UAV Systems',
     heroBio:
-      'First-year Software Development student at Ondokuz Mayıs University with practical experience in autonomous unmanned aerial vehicle (UAV) systems and C/Python programming. Active software, avionics integration, and flight-test member of the TEKNOFEST Savaşan İHA team (Avcı Drone Takımı), combining structured problem-solving with hands-on software, electrical, and hardware integration.',
-    btnDownloadEn: 'Download CV (EN)',
-    btnDownloadTr: 'Download CV (TR)',
-    btnLinkedIn: 'LinkedIn',
-    btnGitHub: 'GitHub',
-    hudTitle: 'Profile Telemetry',
-    hudStatus: 'ONLINE · OMÜ',
-    hudPhotoCaption: 'Software Development · C & Python',
-    expPhotoCaption: 'Avcı Drone Takımı — TEKNOFEST Savaşan İHA',
+      'First-year Software Development student at Ondokuz Mayıs University building practical experience across autonomous UAVs, FPV drones, and C/Python programming. Active software, avionics integration, and flight-test member of Avcı Drone Takımı (TEKNOFEST Savaşan İHA).',
+    btnCvEn: 'CV (English PDF)',
+    btnCvTr: 'CV (Türkçe PDF)',
+    portraitTopTag: '41.36°N · 36.18°E',
+    portraitTitle: 'Mohamedalmujtaba Saed',
+    portraitSub: 'OMÜ · Software Development',
+    uavTopTag: 'ACTIVE · TEKNOFEST',
+    uavTitle: 'Autonomous Combat UAV Lab',
+    uavSub: 'PX4 · ArduPilot · RC & Flight Testing',
     uavLabCaption: 'UAV Lab — RC Controller Setup & Fixed-Wing Airframe Testing',
-    projActiveBadge: 'ACTIVE · TEKNOFEST',
-    projGraphicLabel: 'Sanqour · UI & Brand Design',
-    zoomHint: 'Click to enlarge',
-    closeBtn: 'Close',
-    contactGithubLabel: 'GitHub',
-    hudLocLabel: 'Location',
-    hudLocVal: 'Samsun, Turkey',
-    hudUniLabel: 'University',
-    hudUniVal: 'Ondokuz Mayıs University (B.Sc. Software Development)',
-    hudTeamLabel: 'Active Team',
-    hudTeamVal: 'Avcı Drone Takımı — TEKNOFEST Savaşan İHA',
-    hudLangLabel: 'Languages',
-    hudLangVal: 'Arabic (Native) · Turkish (C1) · English (Intermediate)',
-    hudFocusLabel: 'Core Stack',
-    expEyebrow: '01 / Experience',
-    expSectionTitle: 'Engineering & Competition Experience',
-    expRole: 'UAV Software, Integration & Flight Test Member',
+    stackEyebrow: 'Core Stack',
+    stackTitle: 'Software meets Flight Hardware',
+    stackSub: 'Bridging C & Python software with avionics wiring, flight controllers, and real-world UAV testing.',
+    statUniLabel: 'B.Sc. Software Development · 2026–2030',
+    statC1Label: 'Certified Turkish (OMÜ TÜRKÇE)',
+    statLangLabel: 'Arabic (Native) · Turkish (C1) · English',
+    expEyebrow: 'Experience · 2026 – Present',
+    expTitle: 'UAV Software, Integration & Flight Test Member',
     expOrg: 'Avcı Drone Takımı — TEKNOFEST Autonomous Combat UAV (Savaşan İHA)',
-    expDate: '2026 – Present',
-    expLocation: 'Samsun, Turkey',
+    expMeta: 'Samsun, Turkey · Active Competition Team',
     expB1:
-      'Assembled UAV airframes and integrated avionics and electrical components, handling system wiring, power connections, and hardware setup.',
+      'Assembled UAV airframes and integrated avionics and electrical components, handling wiring, power connections, and hardware setup.',
     expB2:
       'Configured and contributed to autonomous flight control software using <strong>PX4</strong> and <strong>ArduPilot</strong>, supporting computer vision–based target tracking integration.',
     expB3:
       'Piloted the UAV during field trials, executing pre-flight checks, calibration, flight testing, and troubleshooting across software and electrical subsystems.',
-    eduEyebrow: '02 / Education',
-    eduSectionTitle: 'Academic Background',
+    teamTopTag: 'TEKNOFEST · SAVAŞAN İHA',
+    teamTitle: 'Avcı Drone Takımı',
+    teamSub: 'Samsun, Turkey · Engineering Team',
+    eduEyebrow: 'University · 2026 – Expected 2030',
     eduOmuTitle: 'Ondokuz Mayıs University (OMÜ)',
-    eduOmuDeg: 'B.Sc. in Software Development (Yazılım Geliştirme)',
-    eduOmuDate: '2026 – Expected 2030',
-    eduOmuLoc: 'Samsun, Turkey · 1st Year Undergraduate',
-    eduCourseworkLabel: 'Relevant Coursework',
+    eduOmuOrg: 'B.Sc. in Software Development (Yazılım Geliştirme)',
+    eduOmuMeta: 'Samsun, Turkey · 1st Year Undergraduate',
     courseC: 'C Programming',
     courseCalc: 'Calculus (Analiz I)',
     courseLinAlg: 'Linear Algebra',
     coursePhys: 'Physics I',
-    eduHsTitle: 'Musab bin Umair Secondary School for Boys',
-    eduHsDeg: 'High School Diploma',
-    eduHsOrg: 'African Council',
-    projEyebrow: '03 / Projects',
-    projSectionTitle: 'Technical Projects',
-    proj1Title: 'Autonomous Combat UAV Integration',
-    proj1Date: '2026 – Present',
+    hsEyebrow: 'Secondary Education',
+    hsTitle: 'Musab bin Umair Secondary School for Boys',
+    hsOrg: 'High School Diploma',
+    hsBadge: 'African Council',
+    proj1Eyebrow: 'Software Project · 2026',
+    proj1Title: 'Mini Market POS Console Automation',
     proj1Desc:
-      'End-to-end UAV assembly, electrical/avionics wiring, PX4 & ArduPilot autonomous flight configuration, computer vision target tracking integration, and field flight testing for TEKNOFEST Savaşan İHA.',
-    proj2Title: 'Mini Market POS Console Automation',
-    proj2Date: '2026',
-    proj2Desc:
-      'Console-based cashier automation system written in C utilizing arithmetic operations, compound assignment operators, explicit type casting, short-circuit evaluation, and do-while input validation loops.',
-    proj3Title: 'Visual Identity & Technical UI Design',
-    proj3Date: 'Sep 2025 – Sep 2026',
-    proj3Desc:
-      'Designed the "Sanqour" TEKNOFEST competition logo (Sep 2026), a software-themed LinkedIn banner (Jul 2026), and a custom icon & splash screen for a military aircraft fuel management desktop app (Sep 2025).',
-    certEyebrow: '04 / Credentials',
-    certSectionTitle: 'Certifications & Training',
-    cert1Title: 'Turkish Language Proficiency Certificate (CEFR C1)',
+      'Built a console-based cashier automation system in C applying arithmetic operations, compound assignment operators, explicit type casting, short-circuit logical evaluation, and do-while input validation loops.',
+    codingCaption: 'C & Python Development Workspace',
+    proj2Eyebrow: 'Design · Sep 2025 – Sep 2026',
+    proj2Title: 'Visual Identity & Technical UI Design',
+    proj2BannerTitle: 'Brand & UI Graphics',
+    proj2BannerSub: 'Sanqour (TEKNOFEST) · Aviation UI',
+    proj2B1: 'Designed the team/project logo for <strong>"Sanqour"</strong> (TEKNOFEST, Sep 2026).',
+    proj2B2: 'Created a desktop app icon & splash screen for a military aircraft fuel management system (Sep 2025) and a software-themed LinkedIn banner (Jul 2026).',
+    certEyebrow: 'Certifications & Training',
+    certTitle: 'Verified Credentials',
+    cert1Name: 'Turkish Language Proficiency Certificate (CEFR C1)',
     cert1Issuer: 'Ondokuz Mayıs University (OMÜ TÜRKÇE)',
-    cert1Meta: 'Issued Jul 2026 · Certified C1 Level',
-    cert2Title: 'Unmanned Marine Vehicle (USV) Training',
+    cert1Date: 'Jul 2026 · Certified C1',
+    cert2Name: 'Unmanned Marine Vehicle (USV) Training',
     cert2Issuer: 'T3 Foundation (Türkiye Teknoloji Takımı Vakfı)',
-    cert2Meta: 'Jun 2026 · 20 Hours / 5 Days',
-    skillsEyebrow: '05 / Capabilities',
-    skillsSectionTitle: 'Technical Skills & Languages',
-    skillProgTitle: 'Programming',
-    skillUavTitle: 'UAV & FPV Systems',
-    skillToolsTitle: 'Tools, Design & Core Strengths',
+    cert2Date: 'Jun 2026 · 20 Hours / 5 Days',
+    langEyebrow: 'Languages',
+    langTitle: 'Multilingual Communication',
     langArName: 'Arabic',
-    langArLevel: 'Native',
+    langArBadge: 'Native',
     langArNote: 'Mother tongue',
     langTrName: 'Turkish',
-    langTrLevel: 'Advanced · C1',
+    langTrBadge: 'Advanced · C1',
     langTrNote: 'CEFR C1 Certified (OMÜ TÜRKÇE)',
     langEnName: 'English',
-    langEnLevel: 'Intermediate',
-    langEnNote: 'Technical proficiency',
-    contactEyebrow: '06 / Get in Touch',
-    contactSectionTitle: 'Contact & Downloads',
-    contactHeading: "Let's connect on engineering, software, or UAV projects.",
+    langEnBadge: 'Intermediate',
+    langEnNote: 'Technical terminology & documentation',
+    skillsEyebrow: 'Technical Toolkit',
+    skillsGroup1: 'Programming',
+    skillsGroup2: 'UAV & FPV Systems',
+    skillsGroup3: 'Tools & Core Strengths',
+    contactEyebrow: 'Get in Touch',
+    contactTitle: "Let's connect on software, UAVs, or internship opportunities.",
     contactSub:
-      'Feel free to reach out for internships (Staj), student engineering teams, scholarships, or software development collaborations.',
-    contactEmailLabel: 'Email',
-    contactPhoneLabel: 'Phone',
-    contactLinkedinLabel: 'LinkedIn',
-    contactLocationLabel: 'Location',
-    contactLocationVal: 'Samsun, Turkey',
+      'Available for engineering internships (Staj), student technical teams, scholarships, and hands-on software collaborations.',
+    contactListEyebrow: 'Direct Channels',
+    lblEmail: 'Email',
+    lblPhone: 'Phone',
+    lblLinkedin: 'LinkedIn',
+    lblGithub: 'GitHub',
     copyBtn: 'Copy',
-    copiedToast: 'Copied to clipboard!',
     openBtn: 'Open',
-    footerRight: 'Built with clean HTML, CSS & JS · Hosted on GitHub Pages'
+    closeBtn: 'Close',
+    copiedToast: 'Copied to clipboard!',
+    footerRight: 'Hosted on GitHub Pages · mujtabasaed.github.io'
   },
   tr: {
     pageTitle: 'Mohamedalmujtaba Saed — Yazılım Geliştirme & Otonom İHA Sistemleri',
+    navOverview: 'Genel Bakış',
     navExperience: 'Deneyim',
-    navEducation: 'Eğitim',
     navProjects: 'Projeler',
-    navCerts: 'Sertifikalar',
-    navSkills: 'Beceriler',
+    navCredentials: 'Sertifikalar',
     navContact: 'İletişim',
-    statusBadge: 'Staj, Burs ve Mühendislik İş Birliklerine Açık',
-    heroSubtitle: 'Yazılım Geliştirme Öğrencisi · Otonom İHA Sistemleri · C & Python',
+    statusBadge: 'Samsun, Türkiye · Staj ve İş Birliklerine Açık',
+    heroRole: 'Yazılım Geliştirme Öğrencisi · Otonom İHA Sistemleri',
     heroBio:
-      'Ondokuz Mayıs Üniversitesi Yazılım Geliştirme 1. sınıf öğrencisi; otonom insansız hava aracı (İHA) sistemleri ile C ve Python programlama alanlarında uygulamalı deneyime sahiptir. TEKNOFEST Savaşan İHA yarışmasına hazırlanan Avcı Drone Takımı bünyesinde yazılım, aviyonik entegrasyon ve uçuş testi üyesi olarak görev almakta; sistemli problem çözme yaklaşımıyla yazılım, elektrik ve donanım sistemlerini bir araya getirmektedir.',
-    btnDownloadEn: 'CV İndir (EN)',
-    btnDownloadTr: 'CV İndir (TR)',
-    btnLinkedIn: 'LinkedIn',
-    btnGitHub: 'GitHub',
-    hudTitle: 'Profil Özeti',
-    hudStatus: 'AKTİF · OMÜ',
-    hudPhotoCaption: 'Yazılım Geliştirme · C & Python',
-    expPhotoCaption: 'Avcı Drone Takımı — TEKNOFEST Savaşan İHA',
+      'Ondokuz Mayıs Üniversitesi Yazılım Geliştirme 1. sınıf öğrencisi; otonom İHA sistemleri, FPV drone\'lar ile C ve Python programlama alanlarında uygulamalı deneyim geliştiriyor. Avcı Drone Takımı (TEKNOFEST Savaşan İHA) bünyesinde yazılım, aviyonik entegrasyon ve uçuş testi üyesi.',
+    btnCvEn: 'CV (İngilizce PDF)',
+    btnCvTr: 'CV (Türkçe PDF)',
+    portraitTopTag: '41.36°K · 36.18°D',
+    portraitTitle: 'Mohamedalmujtaba Saed',
+    portraitSub: 'OMÜ · Yazılım Geliştirme',
+    uavTopTag: 'AKTİF · TEKNOFEST',
+    uavTitle: 'Otonom Savaşan İHA Atölyesi',
+    uavSub: 'PX4 · ArduPilot · Kumanda & Uçuş Testi',
     uavLabCaption: 'İHA Atölyesi — Kumanda Ayarı ve Sabit Kanatlı İHA Çalışmaları',
-    projActiveBadge: 'AKTİF · TEKNOFEST',
-    projGraphicLabel: 'Sanqour · Görsel Kimlik & UI',
-    zoomHint: 'Büyütmek için tıkla',
-    closeBtn: 'Kapat',
-    contactGithubLabel: 'GitHub',
-    hudLocLabel: 'Konum',
-    hudLocVal: 'Samsun, Türkiye',
-    hudUniLabel: 'Üniversite',
-    hudUniVal: 'Ondokuz Mayıs Üniversitesi (Yazılım Geliştirme)',
-    hudTeamLabel: 'Aktif Takım',
-    hudTeamVal: 'Avcı Drone Takımı — TEKNOFEST Savaşan İHA',
-    hudLangLabel: 'Diller',
-    hudLangVal: 'Arapça (Ana Dil) · Türkçe (C1) · İngilizce (Orta)',
-    hudFocusLabel: 'Odak Alanları',
-    expEyebrow: '01 / Deneyim',
-    expSectionTitle: 'Mühendislik ve Yarışma Deneyimi',
-    expRole: 'İHA Yazılım, Sistem Entegrasyonu ve Uçuş Testi Üyesi',
+    stackEyebrow: 'Odak Teknolojileri',
+    stackTitle: 'Yazılım ve Uçuş Donanımı Bir Arada',
+    stackSub: 'C ve Python programlamayı aviyonik kablolama, otopilot sistemleri ve saha uçuş testleriyle birleştiriyor.',
+    statUniLabel: 'Yazılım Geliştirme (Lisans) · 2026–2030',
+    statC1Label: 'Türkçe Yeterlilik (OMÜ TÜRKÇE)',
+    statLangLabel: 'Arapça (Ana Dil) · Türkçe (C1) · İngilizce',
+    expEyebrow: 'Deneyim · 2026 – Devam Ediyor',
+    expTitle: 'İHA Yazılım, Sistem Entegrasyonu ve Uçuş Testi Üyesi',
     expOrg: 'Avcı Drone Takımı — TEKNOFEST Savaşan İHA Kategorisi',
-    expDate: '2026 – Devam Ediyor',
-    expLocation: 'Samsun, Türkiye',
+    expMeta: 'Samsun, Türkiye · Aktif Yarışma Takımı',
     expB1:
       'İHA gövde montajını gerçekleştirdi; aviyonik ve elektrik bileşenlerinin bağlantılarını, kablolamasını ve donanım kurulumunu yaptı.',
     expB2:
       '<strong>PX4</strong> ve <strong>ArduPilot</strong> tabanlı otonom uçuş kontrol yazılımlarının yapılandırılmasında ve bilgisayarlı görü (Computer Vision) tabanlı hedef takibi entegrasyonunda görev aldı.',
     expB3:
       'Saha testlerinde İHA\'nın uçuşunu gerçekleştirdi; uçuş öncesi kontroller, kalibrasyon, uçuş testleri ile yazılım ve elektrik alt sistemlerindeki arıza giderme süreçlerini yürüttü.',
-    eduEyebrow: '02 / Eğitim',
-    eduSectionTitle: 'Eğitim Bilgileri',
+    teamTopTag: 'TEKNOFEST · SAVAŞAN İHA',
+    teamTitle: 'Avcı Drone Takımı',
+    teamSub: 'Samsun, Türkiye · Mühendislik Takımı',
+    eduEyebrow: 'Üniversite · 2026 – 2030 (Beklenen)',
     eduOmuTitle: 'Ondokuz Mayıs Üniversitesi (OMÜ)',
-    eduOmuDeg: 'Yazılım Geliştirme (Lisans)',
-    eduOmuDate: '2026 – 2030 (Beklenen)',
-    eduOmuLoc: 'Samsun, Türkiye · 1. Sınıf Lisans Öğrencisi',
-    eduCourseworkLabel: 'İlgili Dersler',
+    eduOmuOrg: 'Yazılım Geliştirme (Lisans)',
+    eduOmuMeta: 'Samsun, Türkiye · 1. Sınıf Lisans Öğrencisi',
     courseC: 'C Programlama',
     courseCalc: 'Analiz I',
     courseLinAlg: 'Lineer Cebir',
     coursePhys: 'Fizik I',
-    eduHsTitle: 'Musab bin Umair Erkek Lisesi',
-    eduHsDeg: 'Lise Diploması',
-    eduHsOrg: 'Afrika Konseyi',
-    projEyebrow: '03 / Projeler',
-    projSectionTitle: 'Teknik Projeler',
-    proj1Title: 'Otonom Savaşan İHA Sistem Entegrasyonu',
-    proj1Date: '2026 – Devam Ediyor',
+    hsEyebrow: 'Lise Eğitimi',
+    hsTitle: 'Musab bin Umair Erkek Lisesi',
+    hsOrg: 'Lise Diploması',
+    hsBadge: 'Afrika Konseyi',
+    proj1Eyebrow: 'Yazılım Projesi · 2026',
+    proj1Title: 'Mini Market Kasa Otomasyonu',
     proj1Desc:
-      'TEKNOFEST Savaşan İHA kapsamında uçtan uca İHA montajı, aviyonik ve elektrik kablolaması, PX4 & ArduPilot otonom uçuş yapılandırması, bilgisayarlı görü entegrasyonu ve saha uçuş testleri.',
-    proj2Title: 'Mini Market Kasa Otomasyonu',
-    proj2Date: '2026',
-    proj2Desc:
-      'Aritmetik işlemler, bileşik atama operatörleri, açık tür dönüşümü (explicit type casting), kısa devre mantıksal değerlendirme ve do-while girdi doğrulama döngüleriyle C dilinde geliştirilen konsol uygulaması.',
-    proj3Title: 'Görsel Kimlik ve Teknik Arayüz Tasarımları',
-    proj3Date: 'Eyl 2025 – Eyl 2026',
-    proj3Desc:
-      'TEKNOFEST kapsamındaki "Sanqour" takımı/projesi için logo (Eyl 2026), yazılım temalı LinkedIn profil kapağı (Tem 2026) ve askeri uçak yakıt yönetimi masaüstü uygulaması için ikon & açılış ekranı (Eyl 2025).',
-    certEyebrow: '04 / Sertifikalar',
-    certSectionTitle: 'Sertifikalar ve Eğitimler',
-    cert1Title: 'Türkçe Yeterlilik Sertifikası (CEFR C1)',
+      'Aritmetik işlemler, bileşik atama operatörleri, açık tür dönüşümü (explicit type casting), kısa devre mantıksal değerlendirme ve do-while girdi doğrulama döngüleriyle C dilinde konsol tabanlı kasa otomasyonu geliştirdi.',
+    codingCaption: 'C ve Python Yazılım Geliştirme Ortamı',
+    proj2Eyebrow: 'Tasarım · Eyl 2025 – Eyl 2026',
+    proj2Title: 'Görsel Kimlik ve Teknik Arayüz Tasarımı',
+    proj2BannerTitle: 'Marka & Arayüz Grafikleri',
+    proj2BannerSub: 'Sanqour (TEKNOFEST) · Havacılık UI',
+    proj2B1: 'TEKNOFEST kapsamındaki <strong>"Sanqour"</strong> takımı/projesi için logo tasarladı (Eyl 2026).',
+    proj2B2: 'Askeri uçak yakıt yönetim masaüstü uygulaması için ikon & açılış ekranı (Eyl 2025) ve yazılım temalı LinkedIn kapağı (Tem 2026) oluşturdu.',
+    certEyebrow: 'Sertifikalar ve Eğitimler',
+    certTitle: 'Resmî Belgeler',
+    cert1Name: 'Türkçe Yeterlilik Sertifikası (CEFR C1)',
     cert1Issuer: 'Ondokuz Mayıs Üniversitesi (OMÜ TÜRKÇE)',
-    cert1Meta: 'Tem 2026 · CEFR C1 Sertifikalı',
-    cert2Title: 'İnsansız Deniz Aracı Eğitimi Katılım Sertifikası',
+    cert1Date: 'Tem 2026 · CEFR C1 Sertifikalı',
+    cert2Name: 'İnsansız Deniz Aracı Eğitimi Katılım Sertifikası',
     cert2Issuer: 'Türkiye Teknoloji Takımı (T3) Vakfı',
-    cert2Meta: 'Haz 2026 · 5 Gün / 20 Saat',
-    skillsEyebrow: '05 / Yetkinlikler',
-    skillsSectionTitle: 'Teknik Beceriler ve Diller',
-    skillProgTitle: 'Programlama',
-    skillUavTitle: 'İHA ve FPV Sistemleri',
-    skillToolsTitle: 'Araçlar, Tasarım ve Temel Yetkinlikler',
+    cert2Date: 'Haz 2026 · 5 Gün / 20 Saat',
+    langEyebrow: 'Diller',
+    langTitle: 'Çok Dilli İletişim',
     langArName: 'Arapça',
-    langArLevel: 'Ana Dil',
+    langArBadge: 'Ana Dil',
     langArNote: 'Ana dil seviyesi',
     langTrName: 'Türkçe',
-    langTrLevel: 'İleri · C1',
+    langTrBadge: 'İleri · C1',
     langTrNote: 'CEFR C1 Sertifikalı (OMÜ TÜRKÇE)',
     langEnName: 'İngilizce',
-    langEnLevel: 'Orta Düzey',
-    langEnNote: 'Teknik terminolojiye hâkim',
-    contactEyebrow: '06 / İletişim',
-    contactSectionTitle: 'İletişim ve CV İndirme',
-    contactHeading: 'Yazılım, mühendislik veya İHA projeleri için iletişime geçebilirsiniz.',
+    langEnBadge: 'Orta Düzey',
+    langEnNote: 'Teknik terminoloji ve dokümantasyon',
+    skillsEyebrow: 'Teknik Beceriler',
+    skillsGroup1: 'Programlama',
+    skillsGroup2: 'İHA ve FPV Sistemleri',
+    skillsGroup3: 'Araçlar ve Yetkinlikler',
+    contactEyebrow: 'İletişim',
+    contactTitle: 'Yazılım, İHA projeleri veya staj fırsatları için iletişime geçelim.',
     contactSub:
-      'Staj fırsatları, mühendislik takımları, burs başvuruları veya yazılım geliştirme iş birlikleri için bana doğrudan ulaşabilirsiniz.',
-    contactEmailLabel: 'E-posta',
-    contactPhoneLabel: 'Telefon',
-    contactLinkedinLabel: 'LinkedIn',
-    contactLocationLabel: 'Konum',
-    contactLocationVal: 'Samsun, Türkiye',
+      'Mühendislik stajları, öğrenci yarışma takımları, burs başvuruları ve yazılım geliştirme iş birlikleri için doğrudan ulaşabilirsiniz.',
+    contactListEyebrow: 'Doğrudan Kanallar',
+    lblEmail: 'E-posta',
+    lblPhone: 'Telefon',
+    lblLinkedin: 'LinkedIn',
+    lblGithub: 'GitHub',
     copyBtn: 'Kopyala',
-    copiedToast: 'Panoya kopyalandı!',
     openBtn: 'Aç',
-    footerRight: 'HTML, CSS ve JS ile geliştirildi · GitHub Pages üzerinde yayında'
+    closeBtn: 'Kapat',
+    copiedToast: 'Panoya kopyalandı!',
+    footerRight: 'GitHub Pages üzerinde yayında · mujtabasaed.github.io'
   }
 };
-
-document.documentElement.classList.add('js-enabled');
 
 function applyLanguage(lang) {
   const dict = translations[lang] || translations.en;
@@ -248,7 +223,7 @@ function applyLanguage(lang) {
   });
 
   try {
-    localStorage.setItem('cv-lang', lang);
+    localStorage.setItem('bento-lang', lang);
   } catch (_) {}
 }
 
@@ -261,7 +236,7 @@ function applyTheme(theme) {
     moonIcon.style.display = theme === 'light' ? 'block' : 'none';
   }
   try {
-    localStorage.setItem('cv-theme', theme);
+    localStorage.setItem('bento-theme', theme);
   } catch (_) {}
 }
 
@@ -275,44 +250,38 @@ function showToast(message) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Initialize language & theme
+  // Default to Light Mode + English unless user switched previously
   let savedLang = 'en';
-  let savedTheme = 'dark';
+  let savedTheme = 'light';
   try {
-    savedLang = localStorage.getItem('cv-lang') || 'en';
-    savedTheme = localStorage.getItem('cv-theme') || 'dark';
+    savedLang = localStorage.getItem('bento-lang') || 'en';
+    savedTheme = localStorage.getItem('bento-theme') || 'light';
   } catch (_) {}
 
   applyLanguage(savedLang);
   applyTheme(savedTheme);
 
-  // Language switcher
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
   });
 
-  // Theme switcher
   const themeBtn = document.getElementById('theme-toggle');
   if (themeBtn) {
     themeBtn.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') || 'dark';
-      applyTheme(current === 'dark' ? 'light' : 'dark');
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      applyTheme(current === 'light' ? 'dark' : 'light');
     });
   }
 
-  // Mobile menu
   const menuBtn = document.getElementById('mobile-menu-btn');
   const navLinks = document.getElementById('nav-links');
   if (menuBtn && navLinks) {
-    menuBtn.addEventListener('click', () => {
-      navLinks.classList.toggle('open');
-    });
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
     navLinks.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => navLinks.classList.remove('open'));
     });
   }
 
-  // Copy to clipboard buttons
   document.querySelectorAll('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const val = btn.getAttribute('data-copy');
@@ -333,26 +302,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    reveals.forEach((el) => observer.observe(el));
-  } else {
-    reveals.forEach((el) => el.classList.add('visible'));
-  }
-
-  // Lightbox for photos
+  // Lightbox
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxCaption = document.getElementById('lightbox-caption');
@@ -389,13 +339,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape') closeLightbox();
   });
 
-  // Active nav highlight on scroll
+  // Active nav highlight
   const sections = document.querySelectorAll('section[id]');
   const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
   window.addEventListener(
     'scroll',
     () => {
-      let currentId = '';
+      let currentId = 'overview';
       sections.forEach((sec) => {
         if (window.scrollY >= sec.offsetTop - 130) {
           currentId = sec.id;
