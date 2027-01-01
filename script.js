@@ -285,6 +285,17 @@ function showToast(message) {
   window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
 }
 
+if ('scrollRestoration' in history && !window.location.hash) {
+  history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener('load', () => {
+  if (!window.location.hash) {
+    window.scrollTo(0, 0);
+  }
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   // Default to Light Mode + English unless user switched previously
   let savedLang = 'en';
