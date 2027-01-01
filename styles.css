@@ -1023,7 +1023,14 @@ button {
 }
 
 /* ==========================================================================
-   Responsive Breakpoints
+   Mobile Native Floating Bottom Dock (Hidden on Desktop)
+   ========================================================================== */
+.mobile-dock {
+  display: none;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints & Dedicated Mobile Experience
    ========================================================================== */
 @media (max-width: 960px) {
   .span-8, .span-7, .span-6, .span-5, .span-4, .span-3 {
@@ -1036,8 +1043,7 @@ button {
   }
 
   .hero-portrait-tile {
-    min-height: 320px;
-    max-height: 420px;
+    height: 360px;
   }
 
   .stat-list {
@@ -1053,63 +1059,308 @@ button {
 }
 
 @media (max-width: 760px) {
+  html {
+    scroll-padding-top: 76px;
+  }
+
+  body {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+    overflow-x: clip;
+  }
+
   .nav-shell {
-    padding: 10px 14px 4px;
+    top: 8px;
+    padding: 8px 12px 4px;
+  }
+
+  .navbar {
+    height: 52px;
+    padding: 0 8px 0 12px;
+    gap: 8px;
+  }
+
+  .brand {
+    font-size: 0.9rem;
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    font-size: 0.72rem;
+  }
+
+  .nav-links,
+  .mobile-menu-btn {
+    display: none !important;
   }
 
   .wrapper {
-    padding: 0 14px;
+    padding: 0 12px;
   }
 
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 76px;
-    left: 14px;
-    right: 14px;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 12px;
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-hover);
+  .bento-main {
+    padding-top: 10px;
+    gap: 12px;
   }
 
-  .nav-links.open {
-    display: flex;
-  }
-
-  .mobile-menu-btn {
-    display: inline-grid;
+  .bento-section {
+    gap: 12px;
   }
 
   .tile {
-    padding: 20px;
+    padding: 18px;
+    border-radius: 20px;
   }
 
   .tile-photo {
     padding: 0;
   }
 
-  .stat-list,
-  .kpi-strip {
-    grid-template-columns: 1fr;
+  /* Portrait-first Hero on Mobile */
+  .hero-portrait-tile {
+    order: -1;
+    height: 265px;
+    min-height: 265px;
+  }
+
+  .hero-portrait-tile img {
+    object-position: center 22%;
+  }
+
+  .hero-identity-tile {
+    order: 0;
+  }
+
+  .status-pill {
+    font-size: 0.73rem;
+    padding: 5px 11px;
+    margin-bottom: 12px;
+  }
+
+  .hero-name {
+    font-size: 1.72rem;
+    line-height: 1.12;
+  }
+
+  .hero-role {
+    font-size: 0.92rem;
+    margin-bottom: 10px;
+  }
+
+  .hero-bio {
+    font-size: 0.89rem;
+    line-height: 1.55;
+    margin-bottom: 18px;
+  }
+
+  /* Clean 2x2 Thumb-Friendly Action Buttons Grid */
+  .hero-identity-tile .btn-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .btn {
+    padding: 11px 12px;
+    font-size: 0.8rem;
+    min-height: 44px;
+    border-radius: 14px;
+  }
+
+  /* Tuned Mobile Photo Framing */
+  .uav-lab-tile {
+    height: 285px;
+    min-height: 285px;
+  }
+
+  .uav-lab-tile img {
+    object-position: center 56%;
+  }
+
+  .team-photo-tile {
+    height: 235px;
+    min-height: 235px;
+  }
+
+  .senara-photo-tile {
+    height: 285px;
+    min-height: 285px;
+  }
+
+  .senara-photo-tile img {
+    object-position: center 48%;
+  }
+
+  .photo-bottom {
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+  }
+
+  .photo-bottom-title {
+    font-size: 0.94rem;
+  }
+
+  .photo-bottom-sub {
+    font-size: 0.7rem;
+  }
+
+  .photo-top-tag {
+    top: 12px;
+    left: 12px;
+    font-size: 0.66rem;
+    padding: 4px 10px;
+  }
+
+  .uav-lab-tile .photo-top-tag {
+    left: auto;
+    right: 12px;
+  }
+
+  /* Compact 3-Column Horizontal Stats Strip on Mobile */
+  .stat-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    text-align: center;
   }
 
   .stat-item {
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 10px;
+    border-bottom: none;
+    padding: 10px 6px;
+    background: var(--surface);
+    border-radius: 14px;
+    border: 1px solid var(--border);
   }
 
-  .stat-item:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
+  .stat-num {
+    font-size: 1.02rem;
+  }
+
+  .stat-label {
+    font-size: 0.68rem;
+    line-height: 1.25;
+  }
+
+  /* SENARA Compact KPI Grid on Mobile (2 + 1 full-width) */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 12px 0 14px;
+  }
+
+  .kpi-strip .kpi-box:last-child {
+    grid-column: span 2;
+  }
+
+  .kpi-box {
+    padding: 10px 12px;
+  }
+
+  .kpi-val {
+    font-size: 0.96rem;
+  }
+
+  .tile-title {
+    font-size: 1.12rem;
+  }
+
+  .ink-title {
+    font-size: 1.2rem !important;
+  }
+
+  .bullet-list li,
+  .project-desc {
+    font-size: 0.87rem;
+  }
+
+  .pill {
+    font-size: 0.74rem;
+    padding: 4px 10px;
+  }
+
+  .cert-row {
+    padding: 12px;
+    gap: 11px;
+  }
+
+  .cert-badge {
+    width: 38px;
+    height: 38px;
+    font-size: 0.78rem;
+  }
+
+  .contact-item {
+    padding: 11px 12px;
+  }
+
+  .mini-btn {
+    min-height: 36px;
+    padding: 6px 14px;
+  }
+
+  .footer {
+    justify-content: center;
+    text-align: center;
+    font-size: 0.76rem;
+    margin-top: 14px;
+  }
+
+  /* Native Floating Bottom Navigation Dock */
+  .mobile-dock {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: center;
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 150;
+    padding: 6px 6px;
+    border-radius: 22px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-hover);
+    box-shadow: 0 10px 30px rgba(12, 14, 19, 0.16);
+  }
+
+  .dock-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 7px 4px;
+    border-radius: 16px;
+    color: var(--text-muted);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    transition: all 0.2s ease;
+  }
+
+  .dock-item.active {
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  .toast {
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, 12px);
+  }
+
+  .toast.show {
+    transform: translate(-50%, 0);
   }
 }
 
-@media (max-width: 440px) {
+@media (max-width: 390px) {
   .brand span:last-child {
-    display: none;
+    font-size: 0.82rem;
   }
 }

@@ -11,6 +11,11 @@ const translations = {
     navProjects: 'Projects',
     navCredentials: 'Credentials',
     navContact: 'Contact',
+    dockHome: 'Home',
+    dockExp: 'UAV',
+    dockProjects: 'SENARA',
+    dockSkills: 'Skills',
+    dockContact: 'Contact',
     statusBadge: 'Samsun, Turkey · Open to Internships & Collaborations',
     heroRole: 'Software Development Student · Autonomous UAV Systems',
     heroBio:
@@ -129,6 +134,11 @@ const translations = {
     navProjects: 'Projeler',
     navCredentials: 'Sertifikalar',
     navContact: 'İletişim',
+    dockHome: 'Ana Sayfa',
+    dockExp: 'İHA',
+    dockProjects: 'SENARA',
+    dockSkills: 'Beceriler',
+    dockContact: 'İletişim',
     statusBadge: 'Samsun, Türkiye · Staj ve İş Birliklerine Açık',
     heroRole: 'Yazılım Geliştirme Öğrencisi · Otonom İHA Sistemleri',
     heroBio:
@@ -386,15 +396,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape') closeLightbox();
   });
 
-  // Active nav highlight
+  // Active nav highlight (desktop top bar + mobile bottom dock)
   const sections = document.querySelectorAll('section[id]');
-  const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+  const navAnchors = document.querySelectorAll('.nav-links a[href^="#"], .mobile-dock a[href^="#"]');
   window.addEventListener(
     'scroll',
     () => {
       let currentId = 'overview';
       sections.forEach((sec) => {
-        if (window.scrollY >= sec.offsetTop - 130) {
+        if (window.scrollY >= sec.offsetTop - 150) {
           currentId = sec.id;
         }
       });
