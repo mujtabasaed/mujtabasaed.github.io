@@ -296,7 +296,7 @@ button {
 .photo-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(12, 14, 19, 0.06) 35%, rgba(12, 14, 19, 0.78) 100%);
+  background: linear-gradient(180deg, rgba(12, 14, 19, 0.04) 52%, rgba(12, 14, 19, 0.76) 100%);
   pointer-events: none;
 }
 
@@ -537,11 +537,11 @@ button {
    Specific Bento Tiles
    ========================================================================== */
 .hero-portrait-tile {
-  height: 380px;
+  height: 410px;
 }
 
 .hero-portrait-tile img {
-  object-position: center 20%;
+  object-position: center 32%;
 }
 
 .uav-lab-tile {
@@ -1117,15 +1117,16 @@ button {
     padding: 0;
   }
 
-  /* Portrait-first Hero on Mobile */
+  /* Portrait-first Hero on Mobile (natural portrait ratio so full face & shoulders show clearly) */
   .hero-portrait-tile {
     order: -1;
-    height: 265px;
-    min-height: 265px;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 4.6;
   }
 
   .hero-portrait-tile img {
-    object-position: center 22%;
+    object-position: center 30%;
   }
 
   .hero-identity-tile {
