@@ -14,7 +14,7 @@ const translations = {
     statusBadge: 'Samsun, Turkey · Open to Internships & Collaborations',
     heroRole: 'Software Development Student · Autonomous UAV Systems',
     heroBio:
-      'First-year Software Development student at Ondokuz Mayıs University building practical experience across autonomous UAVs, FPV drones, and C/Python programming. Active software, avionics integration, and flight-test member of Avcı Drone Takımı (TEKNOFEST Savaşan İHA).',
+      'First-year Software Development student at Ondokuz Mayıs University building practical experience across autonomous UAVs, AI-powered guidance software (SENARA), FPV drones, and C/Python programming. Active software, avionics integration, and flight-test member of Avcı Drone Takımı (TEKNOFEST Savaşan İHA).',
     btnCvEn: 'CV (English PDF)',
     btnCvTr: 'CV (Türkçe PDF)',
     portraitTopTag: '41.36°N · 36.18°E',
@@ -55,6 +55,24 @@ const translations = {
     hsTitle: 'Musab bin Umair Secondary School for Boys',
     hsOrg: 'High School Diploma',
     hsBadge: 'African Council',
+    senaraEyebrow: 'Featured Project · In Development (2026 – Present)',
+    senaraTitle: 'SENARA — Autonomous Interceptor UAV Guidance & Dual-Mode GCS',
+    senaraDesc:
+      'End-to-end AI-assisted pursuit, computer-vision lock-on, and dual-mode Ground Control Station (GCS / YKİ) built for TEKNOFEST Savaşan İHA, supporting live ArduPilot/PX4 MAVLink drones alongside a built-in Three.js 3D simulator, AirSim (UE4), and Gazebo SITL.',
+    senaraKpi1: 'Custom YOLOv8n (5,507 imgs · 68–77 FPS)',
+    senaraKpi2: '7-State Anti-Jamming CT-EKF (Lab)',
+    senaraKpi3Val: '6-Gate Safety',
+    senaraKpi3: 'GO/NO-GO · Offline Maps · 3D Geofence',
+    senaraB1:
+      'Building a dual-mode web GCS (<strong>LIVE DRONE vs 3D SIM</strong>) with Python, JavaScript, Three.js, Leaflet offline satellite tile caching, MJPEG video streaming, and MAVLink v2 FC parameter sync.',
+    senaraB2:
+      'Training and deploying a GPU-accelerated <strong>YOLOv8n / ONNX</strong> fixed-wing UAV detector fused with a 3D EKF bearing gate and 2D Kalman tracker for stable 5-second visual lock-on.',
+    senaraB3:
+      'Implementing 7-state CT-EKF GNSS anti-jamming filtering and a three-stage visual-inertial guidance pipeline (Stern Intercept → Anti-Wind IBVS → 3D Proportional Navigation with 110 ms lead compensation).',
+    senaraTopTag: 'IN DEVELOPMENT · AI GCS',
+    senaraPhotoTitle: 'SENARA 3D Studio & YKİ',
+    senaraPhotoSub: 'YOLOv8 GPU · MAVLink · Offline Maps',
+    senaraPhotoCaption: 'SENARA — Autonomous Interceptor UAV Guidance & Dual-Mode GCS running in the UAV lab',
     proj1Eyebrow: 'Software Project · 2026',
     proj1Title: 'Mini Market POS Console Automation',
     proj1Desc:
@@ -86,9 +104,9 @@ const translations = {
     langEnBadge: 'Intermediate',
     langEnNote: 'Technical terminology & documentation',
     skillsEyebrow: 'Technical Toolkit',
-    skillsGroup1: 'Programming',
-    skillsGroup2: 'UAV & FPV Systems',
-    skillsGroup3: 'Tools & Core Strengths',
+    skillsGroup1: 'Programming & AI / CV',
+    skillsGroup2: 'UAV, GNC & FPV Systems',
+    skillsGroup3: 'Web, Tools & Core Strengths',
     contactEyebrow: 'Get in Touch',
     contactTitle: "Let's connect on software, UAVs, or internship opportunities.",
     contactSub:
@@ -114,7 +132,7 @@ const translations = {
     statusBadge: 'Samsun, Türkiye · Staj ve İş Birliklerine Açık',
     heroRole: 'Yazılım Geliştirme Öğrencisi · Otonom İHA Sistemleri',
     heroBio:
-      'Ondokuz Mayıs Üniversitesi Yazılım Geliştirme 1. sınıf öğrencisi; otonom İHA sistemleri, FPV drone\'lar ile C ve Python programlama alanlarında uygulamalı deneyim geliştiriyor. Avcı Drone Takımı (TEKNOFEST Savaşan İHA) bünyesinde yazılım, aviyonik entegrasyon ve uçuş testi üyesi.',
+      'Ondokuz Mayıs Üniversitesi Yazılım Geliştirme 1. sınıf öğrencisi; otonom İHA sistemleri, yapay zekâ destekli güdüm yazılımı (SENARA), FPV drone\'lar ile C ve Python programlama alanlarında uygulamalı deneyim geliştiriyor. Avcı Drone Takımı (TEKNOFEST Savaşan İHA) bünyesinde yazılım, aviyonik entegrasyon ve uçuş testi üyesi.',
     btnCvEn: 'CV (İngilizce PDF)',
     btnCvTr: 'CV (Türkçe PDF)',
     portraitTopTag: '41.36°K · 36.18°D',
@@ -155,6 +173,24 @@ const translations = {
     hsTitle: 'Musab bin Umair Erkek Lisesi',
     hsOrg: 'Lise Diploması',
     hsBadge: 'Afrika Konseyi',
+    senaraEyebrow: 'Öne Çıkan Proje · Geliştirme Aşamasında (2026 – Devam Ediyor)',
+    senaraTitle: 'SENARA — Otonom Avcı İHA Güdüm Sistemi ve Çift Modlu YKİ',
+    senaraDesc:
+      'TEKNOFEST Savaşan İHA kategorisi için geliştirilen uçtan uca yapay zekâ tabanlı görsel kilitlenme, otonom takip ve çift modlu Yer Kontrol İstasyonu (YKİ); gerçek ArduPilot/PX4 MAVLink İHA\'ları, dahili Three.js 3B simülatörünü, AirSim (UE4) ve Gazebo SITL\'i destekliyor.',
+    senaraKpi1: 'Özel YOLOv8n (5.507 görüntü · 68–77 FPS)',
+    senaraKpi2: '7 Durumlu GNSS Anti-Jamming CT-EKF',
+    senaraKpi3Val: '6 Aşamalı Güvenlik',
+    senaraKpi3: 'GO/NO-GO · Çevrimdışı Harita · 3B Çit',
+    senaraB1:
+      'Python, JavaScript, Three.js, Leaflet çevrimdışı uydu haritası, canlı MJPEG akışı ve MAVLink v2 FC parametre senkronizasyonu ile çift modlu (<strong>GERÇEK DRONE / 3B SİM</strong>) web YKİ geliştiriyor.',
+    senaraB2:
+      'Sabit kanatlı İHA tespiti için GPU hızlandırmalı <strong>YOLOv8n / ONNX</strong> modelini 3B EKF yönelim kapısı ve 2B Kalman takipçisi ile birleştirerek kararlı 5 saniyelik görsel kilitlenme sağlıyor.',
+    senaraB3:
+      'Karıştırılmış 1 Hz GNSS verileri için 7 durumlu CT-EKF filtresi ve 110 ms gecikme telafili üç aşamalı görsel-ataletsel güdüm (IBVS + 3B Oransal Seyrüsefer) mimarisini uyguluyor.',
+    senaraTopTag: 'GELİŞTİRİLİYOR · AI YKİ',
+    senaraPhotoTitle: 'SENARA 3B Stüdyo & YKİ',
+    senaraPhotoSub: 'YOLOv8 GPU · MAVLink · Çevrimdışı Harita',
+    senaraPhotoCaption: 'SENARA — Otonom Avcı İHA Güdüm Sistemi ve Çift Modlu Yer Kontrol İstasyonu (YKİ)',
     proj1Eyebrow: 'Yazılım Projesi · 2026',
     proj1Title: 'Mini Market Kasa Otomasyonu',
     proj1Desc:
@@ -186,9 +222,9 @@ const translations = {
     langEnBadge: 'Orta Düzey',
     langEnNote: 'Teknik terminoloji ve dokümantasyon',
     skillsEyebrow: 'Teknik Beceriler',
-    skillsGroup1: 'Programlama',
-    skillsGroup2: 'İHA ve FPV Sistemleri',
-    skillsGroup3: 'Araçlar ve Yetkinlikler',
+    skillsGroup1: 'Programlama ve Yapay Zekâ / CV',
+    skillsGroup2: 'İHA, GNC ve FPV Sistemleri',
+    skillsGroup3: 'Web, Araçlar ve Yetkinlikler',
     contactEyebrow: 'İletişim',
     contactTitle: 'Yazılım, İHA projeleri veya staj fırsatları için iletişime geçelim.',
     contactSub:

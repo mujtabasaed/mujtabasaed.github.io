@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
 
@@ -71,7 +71,7 @@
         <h1 class="hero-name">Mohamedalmujtaba Saed</h1>
         <p class="hero-role" data-i18n="heroRole">Software Development Student &middot; Autonomous UAV Systems</p>
         <p class="hero-bio" data-i18n="heroBio">
-          First-year Software Development student at Ondokuz Mayıs University building practical experience across autonomous UAVs, FPV drones, and C/Python programming. Active software, avionics integration, and flight-test member of Avcı Drone Takımı (TEKNOFEST Savaşan İHA).
+          First-year Software Development student at Ondokuz Mayıs University building practical experience across autonomous UAVs, AI-powered guidance software (SENARA), FPV drones, and C/Python programming. Active software, avionics integration, and flight-test member of Avcı Drone Takımı (TEKNOFEST Savaşan İHA).
         </p>
 
         <div class="btn-row">
@@ -158,14 +158,15 @@
           Bridging C &amp; Python software with avionics wiring, flight controllers, and real-world UAV testing.
         </p>
         <div class="tag-row" style="margin-top: auto;">
-          <span class="pill pill-accent">C</span>
           <span class="pill pill-accent">Python</span>
+          <span class="pill pill-accent">C</span>
+          <span class="pill pill-accent">YOLOv8</span>
           <span class="pill pill-accent">FPV Drones</span>
+          <span class="pill">MAVLink</span>
           <span class="pill">PX4</span>
           <span class="pill">ArduPilot</span>
-          <span class="pill">ELRS 2.4GHz</span>
-          <span class="pill">EdgeTX</span>
-          <span class="pill">Avionics</span>
+          <span class="pill">OpenCV</span>
+          <span class="pill">Three.js</span>
         </div>
       </article>
 
@@ -259,9 +260,71 @@
     </section>
 
     <!-- ================================================================
-         SECTION 3: PROJECTS
+         SECTION 3: PROJECTS (SENARA SPOTLIGHT + SOFTWARE & DESIGN)
          ================================================================ -->
     <section class="bento-section" id="projects">
+      <!-- Featured Spotlight: SENARA (7 cols info + 5 cols live laptop photo) -->
+      <article class="tile span-7">
+        <span class="eyebrow" data-i18n="senaraEyebrow">Featured Project &middot; In Development (2026 &ndash; Present)</span>
+        <h2 class="tile-title" data-i18n="senaraTitle">SENARA &mdash; Autonomous Interceptor UAV Guidance &amp; Dual-Mode GCS</h2>
+        <p class="project-desc" style="margin-bottom: 4px;" data-i18n="senaraDesc">
+          End-to-end AI-assisted pursuit, computer-vision lock-on, and dual-mode Ground Control Station (GCS / YKİ) built for TEKNOFEST Savaşan İHA, supporting live ArduPilot/PX4 MAVLink drones alongside a built-in Three.js 3D simulator, AirSim (UE4), and Gazebo SITL.
+        </p>
+
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <div class="kpi-val">98.08% mAP@50</div>
+            <div class="kpi-label" data-i18n="senaraKpi1">Custom YOLOv8n (5,507 imgs &middot; 68&ndash;77 FPS)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val">63% RMSE &darr;</div>
+            <div class="kpi-label" data-i18n="senaraKpi2">7-State Anti-Jamming CT-EKF (Lab)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val" data-i18n="senaraKpi3Val">6-Gate Safety</div>
+            <div class="kpi-label" data-i18n="senaraKpi3">GO/NO-GO &middot; Offline Maps &middot; 3D Geofence</div>
+          </div>
+        </div>
+
+        <ul class="bullet-list">
+          <li data-i18n="senaraB1">Building a dual-mode web GCS (<strong>LIVE DRONE vs 3D SIM</strong>) with Python, JavaScript, Three.js, Leaflet offline satellite tile caching, MJPEG video streaming, and MAVLink v2 FC parameter sync.</li>
+          <li data-i18n="senaraB2">Training and deploying a GPU-accelerated <strong>YOLOv8n / ONNX</strong> fixed-wing UAV detector fused with a 3D EKF bearing gate and 2D Kalman tracker for stable 5-second visual lock-on.</li>
+          <li data-i18n="senaraB3">Implementing 7-state CT-EKF GNSS anti-jamming filtering and a three-stage visual-inertial guidance pipeline (Stern Intercept &rarr; Anti-Wind IBVS &rarr; 3D Proportional Navigation with 110 ms lead compensation).</li>
+        </ul>
+
+        <div class="tag-row" style="margin-top: auto;">
+          <span class="pill pill-accent">Python</span>
+          <span class="pill pill-accent">YOLOv8 &middot; PyTorch</span>
+          <span class="pill pill-accent">ONNX GPU</span>
+          <span class="pill">MAVLink v2</span>
+          <span class="pill">OpenCV</span>
+          <span class="pill">CT-EKF / IBVS / 3D PN</span>
+          <span class="pill">Three.js</span>
+          <span class="pill">Leaflet.js</span>
+          <span class="pill">AirSim &middot; Gazebo</span>
+        </div>
+      </article>
+
+      <article class="tile tile-photo senara-photo-tile span-5" data-lightbox-src="senara-gcs.jpg" data-lightbox-caption="senaraPhotoCaption">
+        <img src="senara-gcs.jpg" alt="SENARA Autonomous Avcı Drone 3D Studio and GCS running on laptop" loading="lazy" />
+        <div class="photo-scrim"></div>
+        <span class="photo-top-tag"><span class="dot"></span><span data-i18n="senaraTopTag">IN DEVELOPMENT &middot; AI GCS</span></span>
+        <div class="photo-bottom">
+          <div>
+            <div class="photo-bottom-title" data-i18n="senaraPhotoTitle">SENARA 3D Studio &amp; YKİ</div>
+            <div class="photo-bottom-sub" data-i18n="senaraPhotoSub">YOLOv8 GPU &middot; MAVLink &middot; Offline Maps</div>
+          </div>
+          <span class="zoom-chip" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </span>
+        </div>
+      </article>
+
       <!-- C Programming POS Project (7 cols) -->
       <article class="tile span-7">
         <div class="project-split">
@@ -381,36 +444,43 @@
         <span class="eyebrow" data-i18n="skillsEyebrow">Technical Toolkit</span>
         <div class="skills-cols">
           <div>
-            <div class="skill-group-title" data-i18n="skillsGroup1">Programming</div>
+            <div class="skill-group-title" data-i18n="skillsGroup1">Programming &amp; AI / CV</div>
             <div class="tag-row">
-              <span class="pill pill-accent">C</span>
               <span class="pill pill-accent">Python</span>
+              <span class="pill pill-accent">C</span>
+              <span class="pill pill-accent">JavaScript (HTML/CSS)</span>
+              <span class="pill">PyTorch (CUDA)</span>
+              <span class="pill">YOLOv8</span>
+              <span class="pill">OpenCV</span>
+              <span class="pill">ONNX GPU</span>
+              <span class="pill">NumPy &middot; SciPy</span>
             </div>
           </div>
 
           <div>
-            <div class="skill-group-title" data-i18n="skillsGroup2">UAV &amp; FPV Systems</div>
+            <div class="skill-group-title" data-i18n="skillsGroup2">UAV, GNC &amp; FPV Systems</div>
             <div class="tag-row">
               <span class="pill">FPV Drones</span>
+              <span class="pill">MAVLink v2 (pymavlink)</span>
               <span class="pill">PX4</span>
               <span class="pill">ArduPilot</span>
+              <span class="pill">CT-EKF / IBVS / 3D PN</span>
               <span class="pill">ELRS 2.4GHz</span>
               <span class="pill">EdgeTX</span>
-              <span class="pill">Analog FPV (2.8&ndash;3.6 mm)</span>
-              <span class="pill">18650 Battery Packs</span>
-              <span class="pill">Avionics Wiring</span>
-              <span class="pill">Flight Testing</span>
+              <span class="pill">Analog FPV</span>
+              <span class="pill">AirSim &middot; Gazebo SITL</span>
             </div>
           </div>
 
           <div>
-            <div class="skill-group-title" data-i18n="skillsGroup3">Tools &amp; Core Strengths</div>
+            <div class="skill-group-title" data-i18n="skillsGroup3">Web, Tools &amp; Core Strengths</div>
             <div class="tag-row">
+              <span class="pill">Three.js</span>
+              <span class="pill">Leaflet.js</span>
               <span class="pill">Visual Studio</span>
               <span class="pill">VS Code</span>
               <span class="pill">Windows</span>
               <span class="pill">Visual Identity &amp; UI</span>
-              <span class="pill">Structured Problem-Solving</span>
               <span class="pill">Software&ndash;Hardware Integration</span>
             </div>
           </div>
@@ -494,6 +564,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>
