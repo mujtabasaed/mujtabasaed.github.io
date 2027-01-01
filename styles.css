@@ -690,6 +690,10 @@ button {
   transition: transform 0.35s ease;
 }
 
+.project-media img.uav-lab-img {
+  object-position: center 44%;
+}
+
 .project-media.clickable:hover img {
   transform: scale(1.04);
 }
