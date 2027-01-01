@@ -545,11 +545,16 @@ button {
 }
 
 .uav-lab-tile {
-  height: 320px;
+  height: 360px;
 }
 
 .uav-lab-tile img {
-  object-position: center 40%;
+  object-position: center 58%;
+}
+
+.uav-lab-tile .photo-top-tag {
+  left: auto;
+  right: 16px;
 }
 
 .ink-title {
